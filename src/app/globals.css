@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* --- Theme surface colors (dark-first) --- */
+:root {
+  --app-bg: #000000;          /* near-black blue */
+  --app-fg: #e6ecff;          /* soft white-blue */
+  --brand:  #1d4ed8;          /* electric blue accent */
+}
+
+/* Force dark scheme for consistent rendering */
+:root { color-scheme: dark; }
+
+/* OnchainKit color tokens (dark) */
+@layer base {
+  :root {
+    --ock-font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+    --ock-border-radius: 12px;
+    --ock-border-radius-inner: 10px;
+
+    --ock-text-inverse: #0a1020;
+    --ock-text-foreground: #e6ecff;
+    --ock-text-foreground-muted: #a7b3d1;
+    --ock-text-error: #ff6b6b;
+    --ock-text-primary: #dbe6ff;
+    --ock-text-success: #65d48b;
+    --ock-text-warning: #ffd166;
+    --ock-text-disabled: #6b7280;
+
+    --ock-bg-default: #0b1220;
+    --ock-bg-default-hover: #0f1830;
+    --ock-bg-default-active: #0a1020;
+    --ock-bg-alternate: #0f1830;
+    --ock-bg-alternate-hover: #142042;
+    --ock-bg-alternate-active: #0e1b33;
+    --ock-bg-inverse: #e6ecff;
+    --ock-bg-inverse-hover: #dbe6ff;
+    --ock-bg-inverse-active: #cfe0ff;
+
+    --ock-bg-primary: var(--brand);
+    --ock-bg-primary-hover: #1a43b8;
+    --ock-bg-primary-active: #163894;
+    --ock-bg-primary-washed: rgba(29,78,216,0.15);
+    --ock-bg-primary-disabled: rgba(255,255,255,0.12);
+
+    --ock-bg-secondary: #121a2b;
+    --ock-bg-secondary-hover: #17233d;
+    --ock-bg-secondary-active: #0f1728;
+    --ock-bg-error: rgba(255,107,107,0.15);
+    --ock-bg-warning: rgba(255,209,102,0.15);
+    --ock-bg-success: rgba(101,212,139,0.15);
+    --ock-bg-default-reverse: #e6ecff;
+
+    --ock-icon-color-primary: var(--brand);
+    --ock-icon-color-foreground: #e6ecff;
+    --ock-icon-color-foreground-muted: #a7b3d1;
+    --ock-icon-color-inverse: #0a1020;
+    --ock-icon-color-error: #ff6b6b;
+    --ock-icon-color-success: #65d48b;
+    --ock-icon-color-warning: #ffd166;
+
+    --ock-line-primary: rgba(29,78,216,0.7);
+    --ock-line-default: rgba(230,236,255,0.1);
+    --ock-line-heavy: rgba(230,236,255,0.2);
+    --ock-line-inverse: rgba(10,16,32,0.2);
+  }
+}
+
+/* Base body styling */
+body {
+  background: var(--app-bg);
+  color: var(--app-fg);
+}
+
+/* Optional: light mask vignette to emulate Navi-like depth */
+.hero-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 50% 20%, rgba(255,255,255,0.06) 0%, transparent 60%),
+    radial-gradient(1200px 800px at 50% 100%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.85) 100%);
+  mix-blend-mode: soft-light;
+}
